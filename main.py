@@ -22,12 +22,24 @@ def output_path():
     return os.path.join(base, "entry.txt")
 
 
+# Why this line: the reporter blames the phone, but the phone is only
+# obeying a contact he created himself. Naming the ex "Wife" six years
+# ago is the blunder; every autocorrect since has been the same small
+# betrayal repeating, and "told neither of them" lands the confession
+# in the last four words. The six years is not decoration -- it is how
+# long the marriage has been quietly renamed in his own contacts.
+
+
 def check(line):
     # Gate: UTF-8 text, 1-200 characters, not only whitespace, one line.
     assert 1 <= len(line) <= 200, f"entry length {len(line)} outside 1-200"
     assert line.strip(), "entry must not be blank"
     assert "\n" not in line and "\r" not in line, "entry must be one line"
     line.encode("utf-8")
+    # One breath, one subject line: no trailing period, no explanation
+    # after the punch, and the confession stays the final beat.
+    assert not line.endswith("."), "subject lines here end on the punch"
+    assert "wife" in line and "ex" in line, "both women must be named"
     return line
 
 
